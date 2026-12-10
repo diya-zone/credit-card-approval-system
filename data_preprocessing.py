@@ -69,3 +69,27 @@ def fill_numerical_missing_values(rows, numerical_columns):
                 row[col] = str(median_value)
 
     return rows
+# Function 6: Complete data preprocessing workflow
+def preprocess_dataset(file_path):
+
+    # Step 1: Load the original dataset
+    rows = load_dataset(file_path)
+
+    # Step 2: Create a separate copy
+    cleaned_rows = [row.copy() for row in rows]
+
+    # Step 3: Identify categorical and numerical columns
+    categorical_columns = [0, 3, 4, 5, 6, 8, 9, 11, 12]
+    numerical_columns = [1, 2, 7, 10, 13, 14]
+
+    # Step 4: Fill missing categorical values
+    cleaned_rows = fill_categorical_missing_values(
+        cleaned_rows, categorical_columns
+    )
+
+    # Step 5: Fill missing numerical values
+    cleaned_rows = fill_numerical_missing_values(
+        cleaned_rows, numerical_columns
+    )
+
+    return cleaned_rows
