@@ -2,6 +2,12 @@
 
 import csv
 import statistics
+import pandas as pd
+
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
 # Function 1: Load the credit approval dataset
@@ -93,3 +99,35 @@ def preprocess_dataset(file_path):
     )
 
     return cleaned_rows
+# Function 7: Create machine learning preprocessing pipeline
+def create_preprocessor():
+
+    # Identify numerical and categorical columns
+    numerical_columns = ["A2", "A3", "A8", "A11", "A14", "A15"]
+
+    categorical_columns = [
+        "A1", "A4", "A5", "A6", "A7",
+        "A9", "A10", "A12", "A13"
+    ]
+
+    # Numerical preprocessing
+    numerical_pipeline = Pipeline([
+        ("imputer", SimpleImputer(strategy="median")),
+        ("scaler", StandardScaler())
+    ])
+
+    # Categorical preprocessing
+    categorical_pipeline = Pipeline([
+        ("imputer", SimpleImputer(strategy="most_frequent")),
+        ("encoder", OneHotEncoder(handle_unknown="ignore"))
+    ])
+
+    # Combine both pipelines
+    preprocessor = ColumnTransformer(
+        transformers=[
+            ("num", numerical_pipeline, numerical_columns),
+            ("cat", categorical_pipeline, categorical_columns)
+        ]
+    )
+
+    return preprocessor
