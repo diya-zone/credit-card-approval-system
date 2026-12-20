@@ -24,19 +24,35 @@ def create_applicants_table():
     print("Applicants table created successfully!")
 def insert_applicant(name, age, annual_income, employment_status, debt):
     connection = connect_database()
-
     cursor = connection.cursor()
 
+    # Check whether the same applicant already exists
     cursor.execute("""
-    INSERT INTO applicants
-    (applicant_name, age, annual_income, employment_status, debt)
-    VALUES (?, ?, ?, ?, ?)
+    SELECT *
+    FROM applicants
+    WHERE applicant_name = ?
+    AND age = ?
+    AND annual_income = ?
+    AND employment_status = ?
+    AND debt = ?
     """, (name, age, annual_income, employment_status, debt))
 
-    connection.commit()
-    connection.close()
+    existing_applicant = cursor.fetchone()
 
-    print("Applicant inserted successfully!")
+    if existing_applicant:
+        print("Applicant already registered!")
+
+    else:
+        cursor.execute("""
+        INSERT INTO applicants
+        (applicant_name, age, annual_income, employment_status, debt)
+        VALUES (?, ?, ?, ?, ?)
+        """, (name, age, annual_income, employment_status, debt))
+
+        connection.commit()
+        print("Applicant inserted successfully!")
+
+    connection.close()
 def get_all_applicants():
     connection = connect_database()
 
@@ -54,7 +70,6 @@ def get_all_applicants():
     return applicants
 def update_applicant_income(applicant_id, new_income):
     connection = connect_database()
-
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -63,13 +78,15 @@ def update_applicant_income(applicant_id, new_income):
     WHERE applicant_id = ?
     """, (new_income, applicant_id))
 
-    connection.commit()
-    connection.close()
+    if cursor.rowcount > 0:
+        connection.commit()
+        print("Applicant income updated successfully!")
+    else:
+        print("Applicant ID not found!")
 
-    print("Applicant income updated successfully!")
+    connection.close()
 def delete_applicant(applicant_id):
     connection = connect_database()
-
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -77,7 +94,10 @@ def delete_applicant(applicant_id):
     WHERE applicant_id = ?
     """, (applicant_id,))
 
-    connection.commit()
-    connection.close()
+    if cursor.rowcount > 0:
+        connection.commit()
+        print("Applicant deleted successfully!")
+    else:
+        print("Applicant ID not found!")
 
-    print("Applicant deleted successfully!")
+    connection.close()
