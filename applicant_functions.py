@@ -6,8 +6,8 @@ def calculate_monthly_income(annual_income):
     return monthly_income
 
 
-# Function 2: Check applicant information
 def check_applicant_details(applicant):
+
     required_fields = [
         "name",
         "age",
@@ -16,13 +16,32 @@ def check_applicant_details(applicant):
         "existing_debt"
     ]
 
+    # Check whether all required fields exist
     for field in required_fields:
         if field not in applicant or applicant[field] is None:
             return False
 
+    # Check empty name
+    if applicant["name"].strip() == "":
+        return False
+
+    # Check valid age
+    if applicant["age"] <= 0:
+        return False
+
+    # Check valid annual income
+    if applicant["annual_income"] < 0:
+        return False
+
+    # Check valid existing debt
+    if applicant["existing_debt"] < 0:
+        return False
+
+    # Check employment status
+    if applicant["employment"].strip() == "":
+        return False
+
     return True
-
-
 # Function 3: Display applicant information
 def display_applicant_details(applicant):
 

@@ -22,38 +22,46 @@ print("Development duration:", development_days, "days")
 monthly_income = calculate_monthly_income(480000)
 
 print("Monthly Income:", monthly_income)
-# Create applicant information
-applicant = {
-    "name": "Kavya",
-    "age": 24,
-    "annual_income": 450000,
-    "employment": "Salaried",
-    "existing_debt": 15000
-}
+# Get applicant information from user
 
-print("\nApplicant information created!")
+print("\n===== APPLICANT REGISTRATION =====")
+
+name = input("Enter applicant name: ")
+age = int(input("Enter age: "))
+annual_income = float(input("Enter annual income: "))
+employment = input("Enter employment status: ")
+existing_debt = float(input("Enter existing debt: "))
+# Store applicant information in dictionary
+
+applicant = {
+    "name": name,
+    "age": age,
+    "annual_income": annual_income,
+    "employment": employment,
+    "existing_debt": existing_debt
+}
 # Validate and display applicant information
 if check_applicant_details(applicant):
+
     print("Applicant details are valid!")
     display_applicant_details(applicant)
+
+    choice = input("\nDo you want to register this applicant? (yes/no): ")
+
+    if choice.lower() == "yes":
+        database.insert_applicant(
+            applicant["name"],
+            applicant["age"],
+            applicant["annual_income"],
+            applicant["employment"],
+            applicant["existing_debt"]
+        )
+    else:
+        print("Applicant registration skipped!")
+
 else:
     print("Invalid applicant details!")
-# Ask whether to register the applicant
-choice = input("\nDo you want to register this applicant? (yes/no): ")
-
-if choice.lower() == "yes":
-
-    database.insert_applicant(
-        applicant["name"],
-        applicant["age"],
-        applicant["annual_income"],
-        applicant["employment"],
-        applicant["existing_debt"]
-    )
-
-else:
-    print("Applicant registration skipped!")
-
+    print("Applicant cannot be registered.")
 
 # Retrieve all applicants from database
 print("\n===== REGISTERED APPLICANTS =====")
