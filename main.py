@@ -1,9 +1,10 @@
 from applicant_functions import (
     calculate_monthly_income,
     check_applicant_details,
-    display_applicant_details
+    display_applicant_details,
+    get_valid_integer,
+    get_valid_float
 )
-
 import database
 
 
@@ -27,10 +28,10 @@ print("Monthly Income:", monthly_income)
 print("\n===== APPLICANT REGISTRATION =====")
 
 name = input("Enter applicant name: ")
-age = int(input("Enter age: "))
-annual_income = float(input("Enter annual income: "))
+age = get_valid_integer("Enter age: ")
+annual_income = get_valid_float("Enter annual income: ")
 employment = input("Enter employment status: ")
-existing_debt = float(input("Enter existing debt: "))
+existing_debt = get_valid_float("Enter existing debt: ")
 # Store applicant information in dictionary
 
 applicant = {

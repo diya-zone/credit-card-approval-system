@@ -58,3 +58,23 @@ def display_applicant_details(applicant):
     print("Monthly Income:", monthly_income)
     print("Employment:", applicant["employment"])
     print("Existing Debt:", applicant["existing_debt"])
+# Function 4: Get valid integer input
+def get_valid_integer(prompt):
+
+    while True:
+        try:
+            value = int(input(prompt))
+            return value
+
+        except ValueError:
+            print("Invalid input! Please enter a whole number.")
+# Function 5: Get valid decimal input
+def get_valid_float(prompt):
+
+    while True:
+        try:
+            value = float(input(prompt))
+            return value
+
+        except ValueError:
+            print("Invalid input! Please enter a valid number.")
