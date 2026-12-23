@@ -3,17 +3,37 @@
 import pandas as pd
 import joblib
 
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import (
+    train_test_split,
+    StratifiedKFold,
+    cross_validate
+)
+
+# Machine Learning Algorithms
 from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
+
 from sklearn.pipeline import Pipeline
-from sklearn.metrics import accuracy_score, confusion_matrix, classification_report, roc_auc_score
+
+# Model Evaluation Metrics
+from sklearn.metrics import (
+    accuracy_score,
+    confusion_matrix,
+    classification_report,
+    roc_auc_score,
+    precision_score,
+    recall_score,
+    f1_score
+)
 
 from data_preprocessing import create_preprocessor
+
+
 # Function 1: Load and prepare training data
 
 def load_training_data(file_path):
 
-    # Define column names
     column_names = [
         "A1", "A2", "A3", "A4", "A5",
         "A6", "A7", "A8", "A9", "A10",
@@ -21,7 +41,6 @@ def load_training_data(file_path):
         "A16"
     ]
 
-    # Load dataset
     data = pd.read_csv(
         file_path,
         header=None,
@@ -29,16 +48,16 @@ def load_training_data(file_path):
         na_values="?"
     )
 
-    # Separate input features
     X = data.drop("A16", axis=1)
 
-    # Separate target column
     y = data["A16"].map({
         "+": 1,
         "-": 0
     })
 
     return X, y
+
+
 # Function 2: Split data into training and testing sets
 
 def split_training_data(X, y):
@@ -52,65 +71,65 @@ def split_training_data(X, y):
     )
 
     return X_train, X_test, y_train, y_test
+
+
 # Function 3: Train the machine learning model
 
 def train_model(X_train, y_train):
 
-    # Create machine learning pipeline
     model = Pipeline([
         ("preprocessor", create_preprocessor()),
         ("classifier", LogisticRegression(max_iter=1000))
     ])
 
-    # Train the model
     model.fit(X_train, y_train)
 
     return model
+
+
 # Function 4: Evaluate the trained model
 
 def evaluate_model(model, X_test, y_test):
 
-    # Predict approval decisions
     y_pred = model.predict(X_test)
 
-    # Calculate accuracy
     accuracy = accuracy_score(y_test, y_pred)
 
-    # Calculate confusion matrix
     matrix = confusion_matrix(y_test, y_pred)
 
-    # Generate classification report
     report = classification_report(y_test, y_pred)
 
-    # Calculate ROC-AUC score
     probabilities = model.predict_proba(X_test)[:, 1]
+
     auc = roc_auc_score(y_test, probabilities)
 
-    # Display evaluation results
     print("===== MODEL EVALUATION =====")
     print("Accuracy:", accuracy)
+
     print("Confusion Matrix:")
     print(matrix)
+
     print("Classification Report:")
     print(report)
+
     print("ROC-AUC Score:", auc)
+
+
 # Function 5: Complete model training workflow
 
 def run_training_workflow(file_path):
 
-    # Step 1: Load dataset
     X, y = load_training_data(file_path)
 
-    # Step 2: Split dataset
     X_train, X_test, y_train, y_test = split_training_data(X, y)
 
-    # Step 3: Train model
     model = train_model(X_train, y_train)
 
-    # Step 4: Evaluate model
     evaluate_model(model, X_test, y_test)
 
     return model
+
+
 # Function 6: Save the trained model
 
 def save_model(model, file_path):
@@ -118,6 +137,8 @@ def save_model(model, file_path):
     joblib.dump(model, file_path)
 
     print("Model saved successfully!")
+
+
 # Function 7: Load the saved model
 
 def load_saved_model(file_path):
@@ -128,6 +149,206 @@ def load_saved_model(file_path):
 
     return model
 
+
+# Function 8: Compare different machine learning models
+
+def compare_models(X_train, X_test, y_train, y_test):
+
+    models = {
+        "Logistic Regression": LogisticRegression(max_iter=1000),
+
+        "Decision Tree": DecisionTreeClassifier(
+            random_state=42
+        ),
+
+        "Random Forest": RandomForestClassifier(
+            n_estimators=100,
+            random_state=42
+        )
+    }
+
+    results = []
+
+    for model_name, algorithm in models.items():
+
+        model = Pipeline([
+            ("preprocessor", create_preprocessor()),
+            ("classifier", algorithm)
+        ])
+
+        model.fit(X_train, y_train)
+
+        y_train_pred = model.predict(X_train)
+
+        y_pred = model.predict(X_test)
+
+        train_accuracy = accuracy_score(
+            y_train,
+            y_train_pred
+        )
+
+        accuracy = accuracy_score(y_test, y_pred)
+
+        probabilities = model.predict_proba(X_test)[:, 1]
+
+        precision = precision_score(y_test, y_pred)
+
+        recall = recall_score(y_test, y_pred)
+
+        f1 = f1_score(y_test, y_pred)
+
+        auc = roc_auc_score(y_test, probabilities)
+
+        results.append({
+            "Model": model_name,
+            "Training Accuracy": train_accuracy,
+            "Testing Accuracy": accuracy,
+            "Precision": precision,
+            "Recall": recall,
+            "F1 Score": f1,
+            "ROC-AUC": auc
+        })
+
+    results_df = pd.DataFrame(results)
+
+    print("\n===== MODEL COMPARISON =====")
+
+    print(results_df.to_string(index=False))
+
+    return results_df
+
+
+# Function 9: Perform 5-Fold Cross-Validation
+
+def cross_validate_models(X, y):
+
+    models = {
+        "Logistic Regression": LogisticRegression(max_iter=1000),
+
+        "Decision Tree": DecisionTreeClassifier(
+            random_state=42
+        ),
+
+        "Random Forest": RandomForestClassifier(
+            n_estimators=100,
+            random_state=42
+        )
+    }
+
+    cv = StratifiedKFold(
+        n_splits=5,
+        shuffle=True,
+        random_state=42
+    )
+
+    # Define evaluation metrics
+
+    scoring = {
+        "accuracy": "accuracy",
+        "precision": "precision",
+        "recall": "recall",
+        "f1": "f1",
+        "roc_auc": "roc_auc"
+    }
+
+    results = []
+
+    for model_name, classifier in models.items():
+
+        pipeline = Pipeline([
+            ("preprocessor", create_preprocessor()),
+            ("classifier", classifier)
+        ])
+
+        # Perform cross-validation
+
+        scores = cross_validate(
+            pipeline,
+            X,
+            y,
+            cv=cv,
+            scoring=scoring
+        )
+
+        # Store evaluation results
+
+        results.append({
+            "Model": model_name,
+
+            "Mean Accuracy": scores["test_accuracy"].mean(),
+
+            "Precision": scores["test_precision"].mean(),
+
+            "Recall": scores["test_recall"].mean(),
+
+            "F1 Score": scores["test_f1"].mean(),
+
+            "ROC-AUC": scores["test_roc_auc"].mean(),
+
+            "Standard Deviation": scores["test_accuracy"].std()
+        })
+
+    results_df = pd.DataFrame(results)
+
+    print("\n===== 5-FOLD CROSS-VALIDATION RESULTS =====")
+
+    print(results_df.to_string(index=False))
+
+    return results_df
+# Function 10: Analyse Random Forest Feature Importance
+
+def analyze_feature_importance(X_train, y_train):
+
+    # Create Random Forest model
+
+    model = Pipeline([
+        ("preprocessor", create_preprocessor()),
+        ("classifier", RandomForestClassifier(
+            n_estimators=100,
+            random_state=42
+        ))
+    ])
+
+    # Train the model
+
+    model.fit(X_train, y_train)
+
+    # Extract trained preprocessor
+
+    preprocessor = model.named_steps["preprocessor"]
+
+    # Extract feature names after preprocessing
+
+    feature_names = preprocessor.get_feature_names_out()
+
+    # Extract feature importance values
+
+    importance_values = model.named_steps[
+        "classifier"
+    ].feature_importances_
+
+    # Create feature importance DataFrame
+
+    importance_df = pd.DataFrame({
+        "Feature": feature_names,
+        "Importance": importance_values
+    })
+
+    # Sort features by importance
+
+    importance_df = importance_df.sort_values(
+        by="Importance",
+        ascending=False
+    )
+
+    # Display results
+
+    print("\n===== RANDOM FOREST FEATURE IMPORTANCE =====")
+
+    print(importance_df.to_string(index=False))
+
+    return importance_df
+
 # Main execution
 
 if __name__ == "__main__":
@@ -135,7 +356,9 @@ if __name__ == "__main__":
     dataset_path = "data/crx.data"
 
     # Train the model
+
     trained_model = run_training_workflow(dataset_path)
 
     # Save the trained model
+
     save_model(trained_model, "credit_approval_model.pkl")
