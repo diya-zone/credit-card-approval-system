@@ -2,6 +2,8 @@
 
 import pandas as pd
 import joblib
+import shap
+import matplotlib.pyplot as plt
 
 from sklearn.model_selection import (
     train_test_split,
@@ -385,6 +387,67 @@ def visualize_feature_importance(importance_df):
     )
     plt.show()
 
+# Function 12: Explain Random Forest Predictions using SHAP
+
+def explain_predictions_with_shap(X_train, y_train, X_test):
+
+    # Create Random Forest model
+    model = Pipeline([
+        ("preprocessor", create_preprocessor()),
+        ("classifier", RandomForestClassifier(
+            n_estimators=100,
+            random_state=42
+        ))
+    ])
+
+    # Train the model
+    model.fit(X_train, y_train)
+
+    # Transform test data
+    preprocessor = model.named_steps["preprocessor"]
+    X_test_transformed = preprocessor.transform(X_test)
+
+    # Create SHAP explainer
+    explainer = shap.TreeExplainer(
+        model.named_steps["classifier"]
+    )
+
+    # Calculate SHAP values
+    shap_values = explainer.shap_values(
+        X_test_transformed
+    )
+
+    # Extract SHAP values for Approved class
+    approved_shap_values = shap_values[:, :, 1]
+
+    print("SHAP values calculated successfully!")
+    print("Approved class SHAP shape:", approved_shap_values.shape)
+
+    # Get transformed feature names
+    feature_names = preprocessor.get_feature_names_out()
+
+    # Create and save SHAP summary plot
+    shap.summary_plot(
+        approved_shap_values,
+        X_test_transformed,
+        feature_names=feature_names,
+        show=False
+    )
+
+    # Save SHAP visualization
+    plt.savefig(
+        "shap_summary.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+
+    # Display the chart
+    plt.show()
+    plt.close()
+
+    print("SHAP summary plot saved successfully!")
+
+    return shap_values
 # Main execution
 
 if __name__ == "__main__":
