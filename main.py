@@ -27,10 +27,10 @@ print("Monthly Income:", monthly_income)
 
 print("\n===== APPLICANT REGISTRATION =====")
 
-name = input("Enter applicant name: ")
+name = input("Enter applicant name: ").strip()
 age = get_valid_integer("Enter age: ")
 annual_income = get_valid_float("Enter annual income: ")
-employment = input("Enter employment status: ")
+employment = input("Enter employment status: ").strip().lower()
 existing_debt = get_valid_float("Enter existing debt: ")
 # Store applicant information in dictionary
 
@@ -49,7 +49,7 @@ if check_applicant_details(applicant):
 
     choice = input("\nDo you want to register this applicant? (yes/no): ")
 
-    if choice.lower() == "yes":
+    if choice.strip().lower() == "yes":
         database.insert_applicant(
             applicant["name"],
             applicant["age"],
