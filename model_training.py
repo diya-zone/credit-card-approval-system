@@ -348,6 +348,42 @@ def analyze_feature_importance(X_train, y_train):
     print(importance_df.to_string(index=False))
 
     return importance_df
+# Function 11: Visualize Feature Importance
+
+def visualize_feature_importance(importance_df):
+
+    import matplotlib.pyplot as plt
+
+    # Select the top 10 important features
+    top_features = importance_df.head(10)
+
+    # Reverse the order for horizontal bar chart
+    top_features = top_features.sort_values(
+        by="Importance",
+        ascending=True
+    )
+
+    # Create the bar chart
+    plt.figure(figsize=(10, 6))
+
+    plt.barh(
+        top_features["Feature"],
+        top_features["Importance"]
+    )
+
+    # Add chart title and labels
+    plt.title("Top 10 Random Forest Feature Importances")
+    plt.xlabel("Importance Score")
+    plt.ylabel("Features")
+
+    # Display the chart
+    plt.tight_layout()
+    plt.savefig(
+    "feature_importance.png",
+    dpi=300,
+    bbox_inches="tight"
+    )
+    plt.show()
 
 # Main execution
 
