@@ -1,6 +1,7 @@
 import sqlite3
 def connect_database():
     connection = sqlite3.connect("credit_approval.db")
+    connection.execute("PRAGMA foreign_keys = ON")
     return connection
 def create_applicants_table():
     connection = connect_database()
@@ -68,6 +69,24 @@ def get_all_applicants():
     connection.close()
 
     return applicants
+# Function: Check whether an applicant exists
+
+def applicant_exists(applicant_id):
+
+    connection = connect_database()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+    SELECT 1
+    FROM applicants
+    WHERE applicant_id = ?
+    """, (applicant_id,))
+
+    result = cursor.fetchone()
+
+    connection.close()
+
+    return result is not None
 def update_applicant_income(applicant_id, new_income):
     connection = connect_database()
     cursor = connection.cursor()
@@ -101,3 +120,51 @@ def delete_applicant(applicant_id):
         print("Applicant ID not found!")
 
     connection.close()
+def create_predictions_table():
+    connection = connect_database()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS predictions (
+        prediction_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        applicant_id INTEGER NOT NULL,
+        decision TEXT NOT NULL,
+        approval_probability REAL NOT NULL,
+        risk_level TEXT NOT NULL,
+        FOREIGN KEY (applicant_id) REFERENCES applicants(applicant_id)
+    )
+    """)
+
+    connection.commit()
+    connection.close()
+
+    print("Predictions table created successfully!")
+def insert_prediction(applicant_id, decision, approval_probability, risk_level):
+    connection = connect_database()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+    INSERT INTO predictions
+    (applicant_id, decision, approval_probability, risk_level)
+    VALUES (?, ?, ?, ?)
+    """, (applicant_id, decision, approval_probability, risk_level))
+
+    connection.commit()
+    connection.close()
+
+    print("Prediction result saved successfully!")
+def get_applicant_predictions(applicant_id):
+    connection = connect_database()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+    SELECT *
+    FROM predictions
+    WHERE applicant_id = ?
+    """, (applicant_id,))
+
+    predictions = cursor.fetchall()
+
+    connection.close()
+
+    return predictions
