@@ -99,6 +99,16 @@ def evaluate_model(model, X_test, y_test):
 
     matrix = confusion_matrix(y_test, y_pred)
 
+    # Extract values from confusion matrix
+    tn, fp, fn, tp = matrix.ravel()
+
+    # Display confusion matrix details
+    print("\n===== CONFUSION MATRIX DETAILS =====")
+    print("True Negative:", tn)
+    print("False Positive:", fp)
+    print("False Negative:", fn)
+    print("True Positive:", tp)
+
     report = classification_report(y_test, y_pred)
 
     probabilities = model.predict_proba(X_test)[:, 1]
