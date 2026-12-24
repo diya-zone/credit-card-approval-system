@@ -286,3 +286,21 @@ def get_normalized_employment_statistics():
     connection.close()
 
     return statistics
+def get_employment_categories_with_multiple_applicants():
+    connection = connect_database()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+    SELECT
+        UPPER(employment_status) AS employment_category,
+        COUNT(*) AS total_applicants
+    FROM applicants
+    GROUP BY UPPER(employment_status)
+    HAVING COUNT(*) > 1
+    """)
+
+    statistics = cursor.fetchall()
+
+    connection.close()
+
+    return statistics
