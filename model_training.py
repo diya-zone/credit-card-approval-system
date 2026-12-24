@@ -543,6 +543,51 @@ def analyze_prediction_thresholds(model, X_test, y_test):
         print("Precision:", round(precision, 3))
         print("Recall:", round(recall, 3))
         print("F1 Score:", round(f1, 3))
+# Function 14: Visualize Threshold Performance
+
+def visualize_threshold_performance(model, X_test, y_test):
+
+    # Get approval probabilities
+    probabilities = model.predict_proba(X_test)[:, 1]
+
+    # Define thresholds
+    thresholds = [0.3, 0.4, 0.5, 0.6, 0.7]
+
+    # Create empty lists
+    precision_values = []
+    recall_values = []
+    f1_values = []
+
+    # Calculate metrics for each threshold
+    for threshold in thresholds:
+
+        predictions = (probabilities >= threshold).astype(int)
+
+        precision_values.append(precision_score(y_test, predictions))
+        recall_values.append(recall_score(y_test, predictions))
+        f1_values.append(f1_score(y_test, predictions))
+
+    # Create line graph
+    plt.figure(figsize=(10, 6))
+
+    plt.plot(thresholds, precision_values, marker="o", label="Precision")
+    plt.plot(thresholds, recall_values, marker="o", label="Recall")
+    plt.plot(thresholds, f1_values, marker="o", label="F1 Score")
+
+    plt.xlabel("Prediction Threshold")
+    plt.ylabel("Performance Score")
+    plt.title("Model Performance at Different Thresholds")
+
+    plt.legend()
+    plt.grid(True)
+
+    # Save graph
+    plt.savefig("threshold_performance.png", dpi=300)
+
+    print("Threshold performance graph saved successfully!")
+
+    plt.show()
+    plt.close()
 # Main execution
 
 if __name__ == "__main__":
