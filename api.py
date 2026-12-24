@@ -33,3 +33,13 @@ def predict_applicant_api(applicant_id: int, applicant_data: dict):
     )
 
     return result
+@app.get("/applicants/{applicant_id}/predictions")
+def get_prediction_history(applicant_id: int):
+
+    predictions = database.get_applicant_predictions(applicant_id)
+
+    return {
+        "applicant_id": applicant_id,
+        "total_predictions": len(predictions),
+        "predictions": predictions
+    }
