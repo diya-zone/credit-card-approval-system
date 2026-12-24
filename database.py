@@ -355,3 +355,22 @@ def get_unique_employment_statuses():
     connection.close()
 
     return statuses
+def get_applicant_prediction_summary(applicant_id):
+
+    connection = connect_database()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+    SELECT
+        COUNT(*) AS total_predictions,
+        SUM(CASE WHEN decision = 'APPROVED' THEN 1 ELSE 0 END) AS approved_count,
+        SUM(CASE WHEN decision = 'REJECTED' THEN 1 ELSE 0 END) AS rejected_count
+    FROM predictions
+    WHERE applicant_id = ?
+    """, (applicant_id,))
+
+    summary = cursor.fetchone()
+
+    connection.close()
+
+    return summary
