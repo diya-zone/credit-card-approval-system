@@ -389,7 +389,7 @@ def visualize_feature_importance(importance_df):
 
 # Function 12: Explain Random Forest Predictions using SHAP
 
-def explain_predictions_with_shap(X_train, y_train, X_test):
+def explain_predictions_with_shap(X_train, y_train, X_test,applicant_index=0):
 
     # Create Random Forest model
     model = Pipeline([
@@ -446,9 +446,6 @@ def explain_predictions_with_shap(X_train, y_train, X_test):
     plt.close()
 
     print("SHAP summary plot saved successfully!")
-
-    # Select the first test applicant
-    applicant_index = 0
 
     # Get SHAP base value for Approved class
     base_value = explainer.expected_value[1]
