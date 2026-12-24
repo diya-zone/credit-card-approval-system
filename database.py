@@ -250,3 +250,21 @@ def get_applicant_financial_statistics():
     connection.close()
 
     return statistics
+def get_employment_statistics():
+    connection = connect_database()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+    SELECT
+        employment_status,
+        COUNT(*) AS total_applicants,
+        AVG(annual_income) AS average_income
+    FROM applicants
+    GROUP BY employment_status
+    """)
+
+    statistics = cursor.fetchall()
+
+    connection.close()
+
+    return statistics
