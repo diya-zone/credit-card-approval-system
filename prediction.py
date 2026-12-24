@@ -12,9 +12,18 @@ from input_validation import (
 
 def load_prediction_model():
 
-    model = load_saved_model("credit_approval_model.pkl")
+    try:
+        model = load_saved_model("credit_approval_model.pkl")
+        return model
 
-    return model
+    except FileNotFoundError:
+        print("ERROR: Trained model file not found.")
+        return None
+
+    except Exception as error:
+        print("ERROR: Unable to load the prediction model.")
+        print("Details:", error)
+        return None
 # Function 2: Predict credit card approval
 
 def predict_approval(model, applicant_data):
