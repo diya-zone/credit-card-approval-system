@@ -231,3 +231,22 @@ def get_prediction_counts():
     connection.close()
 
     return results
+def get_applicant_financial_statistics():
+
+    connection = connect_database()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+    SELECT
+        COUNT(*) AS total_applicants,
+        AVG(annual_income) AS average_income,
+        MAX(annual_income) AS highest_income,
+        MIN(annual_income) AS lowest_income
+    FROM applicants
+    """)
+
+    statistics = cursor.fetchone()
+
+    connection.close()
+
+    return statistics
