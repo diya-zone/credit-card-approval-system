@@ -1,5 +1,5 @@
 import database
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from prediction import process_applicant_prediction
 
 # Create FastAPI application
@@ -36,6 +36,16 @@ def predict_applicant_api(applicant_id: int, applicant_data: dict):
 @app.get("/applicants/{applicant_id}/predictions")
 def get_prediction_history(applicant_id: int):
 
+    # Check whether applicant exists
+    applicant = database.get_applicant_by_id(applicant_id)
+
+    if applicant is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Applicant not found"
+        )
+
+    # Retrieve prediction history
     predictions = database.get_applicant_predictions(applicant_id)
 
     return {
