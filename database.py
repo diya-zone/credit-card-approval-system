@@ -170,3 +170,27 @@ def get_applicant_predictions(applicant_id):
     connection.close()
 
     return predictions
+def get_applicant_prediction_details(applicant_id):
+
+    connection = connect_database()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+    SELECT
+        applicants.applicant_name,
+        predictions.prediction_id,
+        predictions.decision,
+        predictions.approval_probability,
+        predictions.risk_level
+    FROM applicants
+    JOIN predictions
+    ON applicants.applicant_id = predictions.applicant_id
+    WHERE applicants.applicant_id = ?
+    ORDER BY predictions.prediction_id DESC
+    """, (applicant_id,))
+
+    results = cursor.fetchall()
+
+    connection.close()
+
+    return results
