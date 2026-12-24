@@ -423,14 +423,36 @@ def explain_predictions_with_shap(X_train, y_train, X_test,applicant_index=0):
         X_test_transformed
     )
 
-    # Extract SHAP values for Approved class
+    # Get transformed feature names
+    feature_names = preprocessor.get_feature_names_out()
+        # Extract SHAP values for Approved class
     approved_shap_values = shap_values[:, :, 1]
+
+    # Get SHAP values for the selected applicant
+    applicant_shap_values = approved_shap_values[applicant_index]
+
+    # Create a DataFrame for individual SHAP values
+    applicant_importance = pd.DataFrame({
+        "Feature": feature_names,
+        "SHAP Value": applicant_shap_values
+    })
+
+    # Sort features by absolute SHAP value
+    applicant_importance["Absolute SHAP"] = applicant_importance["SHAP Value"].abs()
+
+    applicant_importance = applicant_importance.sort_values(
+        by="Absolute SHAP",
+        ascending=False
+    )
+
+    # Display top 10 contributing features
+    print("\n===== INDIVIDUAL APPLICANT EXPLANATION =====")
+    print(f"Applicant Index: {applicant_index}")
+    print("\nTop 10 contributing features:")
+    print(applicant_importance[["Feature", "SHAP Value"]].head(10).to_string(index=False))
 
     print("SHAP values calculated successfully!")
     print("Approved class SHAP shape:", approved_shap_values.shape)
-
-    # Get transformed feature names
-    feature_names = preprocessor.get_feature_names_out()
 
     # Create and save SHAP summary plot
     shap.summary_plot(
