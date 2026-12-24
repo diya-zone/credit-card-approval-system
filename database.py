@@ -322,3 +322,22 @@ def get_applicants_by_income():
     connection.close()
 
     return applicants
+def get_top_income_applicants():
+    connection = connect_database()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+    SELECT
+        applicant_id,
+        applicant_name,
+        annual_income
+    FROM applicants
+    ORDER BY annual_income DESC
+    LIMIT 3
+    """)
+
+    applicants = cursor.fetchall()
+
+    connection.close()
+
+    return applicants
