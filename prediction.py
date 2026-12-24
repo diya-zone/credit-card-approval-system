@@ -25,25 +25,25 @@ def load_prediction_model():
         print("Details:", error)
         return None
 # Function 2: Predict credit card approval
-
 def predict_approval(model, applicant_data):
 
-    # Predict approval decision
-    prediction = model.predict(applicant_data)
+    try:
+        prediction = model.predict(applicant_data)
+        probability = model.predict_proba(applicant_data)
 
-    # Calculate approval probability
-    probability = model.predict_proba(applicant_data)
+        approval_probability = probability[0][1]
 
-    # Extract approval probability
-    approval_probability = probability[0][1]
+        if prediction[0] == 1:
+            decision = "APPROVED"
+        else:
+            decision = "REJECTED"
 
-    # Convert numerical prediction into a decision
-    if prediction[0] == 1:
-        decision = "APPROVED"
-    else:
-        decision = "REJECTED"
+        return decision, approval_probability
 
-    return decision, approval_probability
+    except Exception as error:
+        print("ERROR: Unable to generate prediction.")
+        print("Details:", error)
+        return None, None
 # Function 3: Classify applicant risk
 
 def classify_risk(approval_probability):
@@ -62,21 +62,20 @@ def classify_risk(approval_probability):
 
     return risk_level
 # Function 4: Complete prediction workflow
-
 def predict_applicant(applicant_data):
 
-    # Step 1: Load trained model
     model = load_prediction_model()
 
-    # Step 2: Predict approval decision
-    decision, probability = predict_approval(
-        model, applicant_data
-    )
+    if model is None:
+        return None, None, None
 
-    # Step 3: Classify risk
+    decision, probability = predict_approval(model, applicant_data)
+
+    if decision is None or probability is None:
+        return None, None, None
+
     risk_level = classify_risk(probability)
 
-    # Step 4: Return all results
     return decision, probability, risk_level
 # Function 5: Complete applicant prediction and database workflow
 
