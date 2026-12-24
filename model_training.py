@@ -517,6 +517,32 @@ def explain_predictions_with_shap(X_train, y_train, X_test,applicant_index=0):
     print("SHAP waterfall plot saved successfully!")
 
     return shap_values
+# Function 13: Analyze Prediction Thresholds
+
+def analyze_prediction_thresholds(model, X_test, y_test):
+
+    # Get approval probabilities
+    probabilities = model.predict_proba(X_test)[:, 1]
+
+    # Define different thresholds
+    thresholds = [0.3, 0.4, 0.5, 0.6, 0.7]
+
+    print("\n===== PREDICTION THRESHOLD ANALYSIS =====")
+
+    for threshold in thresholds:
+
+        # Generate predictions using threshold
+        predictions = (probabilities >= threshold).astype(int)
+
+        # Calculate evaluation metrics
+        precision = precision_score(y_test, predictions)
+        recall = recall_score(y_test, predictions)
+        f1 = f1_score(y_test, predictions)
+
+        print(f"\nThreshold: {threshold}")
+        print("Precision:", round(precision, 3))
+        print("Recall:", round(recall, 3))
+        print("F1 Score:", round(f1, 3))
 # Main execution
 
 if __name__ == "__main__":
