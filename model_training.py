@@ -390,7 +390,13 @@ def visualize_feature_importance(importance_df):
 # Function 12: Explain Random Forest Predictions using SHAP
 
 def explain_predictions_with_shap(X_train, y_train, X_test,applicant_index=0):
+    # Validate applicant index
+    if not isinstance(applicant_index, int):
+        raise TypeError("Applicant index must be an integer.")
 
+    if applicant_index < 0 or applicant_index >= len(X_test):
+        raise IndexError("Applicant index is out of range.")
+    
     # Create Random Forest model
     model = Pipeline([
         ("preprocessor", create_preprocessor()),
