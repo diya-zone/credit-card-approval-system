@@ -95,3 +95,16 @@ def get_prediction_summary(applicant_id: int):
         "approved_predictions": summary[1],
         "rejected_predictions": summary[2]
     }
+# Get overall prediction statistics
+@app.get("/statistics")
+def get_overall_statistics():
+
+    statistics = database.get_overall_prediction_statistics()
+
+    return {
+        "total_applicants": statistics[0],
+        "total_predictions": statistics[1],
+        "approved_predictions": statistics[2],
+        "rejected_predictions": statistics[3],
+        "average_approval_probability": statistics[4]
+    }

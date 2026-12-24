@@ -374,3 +374,37 @@ def get_applicant_prediction_summary(applicant_id):
     connection.close()
 
     return summary
+def get_overall_prediction_statistics():
+
+    connection = connect_database()
+    cursor = connection.cursor()
+
+    # Get total applicants
+    cursor.execute("""
+    SELECT COUNT(*)
+    FROM applicants
+    """)
+
+    total_applicants = cursor.fetchone()[0]
+
+    # Get overall prediction statistics
+    cursor.execute("""
+    SELECT
+        COUNT(*),
+        SUM(CASE WHEN decision = 'APPROVED' THEN 1 ELSE 0 END),
+        SUM(CASE WHEN decision = 'REJECTED' THEN 1 ELSE 0 END),
+        AVG(approval_probability)
+    FROM predictions
+    """)
+
+    statistics = cursor.fetchone()
+
+    connection.close()
+
+    return (
+        total_applicants,
+        statistics[0],
+        statistics[1] or 0,
+        statistics[2] or 0,
+        statistics[3] or 0
+    )
