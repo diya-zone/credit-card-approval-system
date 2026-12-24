@@ -1,5 +1,6 @@
 import database
 from fastapi import FastAPI
+from prediction import process_applicant_prediction
 
 # Create FastAPI application
 app = FastAPI(
@@ -23,3 +24,12 @@ def get_applicants():
         "total_applicants": len(applicants),
         "applicants": applicants
     }
+@app.post("/predict")
+def predict_applicant_api(applicant_id: int, applicant_data: dict):
+
+    result = process_applicant_prediction(
+        applicant_id,
+        applicant_data
+    )
+
+    return result
