@@ -441,11 +441,45 @@ def explain_predictions_with_shap(X_train, y_train, X_test):
         bbox_inches="tight"
     )
 
-    # Display the chart
+    # Display summary plot
     plt.show()
     plt.close()
 
     print("SHAP summary plot saved successfully!")
+
+    # Select the first test applicant
+    applicant_index = 0
+
+    # Get SHAP base value for Approved class
+    base_value = explainer.expected_value[1]
+
+    # Create individual SHAP explanation
+    individual_explanation = shap.Explanation(
+        values=approved_shap_values[applicant_index],
+        base_values=base_value,
+        data=X_test_transformed[applicant_index],
+        feature_names=feature_names
+    )
+
+        # Generate individual waterfall plot
+    shap.plots.waterfall(
+        individual_explanation,
+        max_display=10,
+        show=False
+    )
+
+    # Save waterfall visualization
+    plt.savefig(
+        "shap_waterfall.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+
+    # Display waterfall plot
+    plt.show()
+    plt.close()
+
+    print("SHAP waterfall plot saved successfully!")
 
     return shap_values
 # Main execution
