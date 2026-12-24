@@ -104,6 +104,12 @@ def process_applicant_prediction(applicant_id, applicant_data):
     decision, probability, risk_level = predict_applicant(
         applicant_df
     )
+    # Check whether prediction was successful
+    if decision is None or probability is None or risk_level is None:
+        return {
+            "status": "FAILED",
+            "errors": ["Unable to generate prediction. Please try again."]
+        }
 
     # Step 5: Save prediction in database
     database.insert_prediction(
