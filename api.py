@@ -53,3 +53,24 @@ def get_prediction_history(applicant_id: int):
         "total_predictions": len(predictions),
         "predictions": predictions
     }
+# Get individual applicant details
+@app.get("/applicants/{applicant_id}")
+def get_applicant_details(applicant_id: int):
+
+    applicant = database.get_applicant_by_id(applicant_id)
+
+    # Check whether applicant exists
+    if applicant is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Applicant not found"
+        )
+
+    return {
+        "applicant_id": applicant[0],
+        "applicant_name": applicant[1],
+        "age": applicant[2],
+        "annual_income": applicant[3],
+        "employment_status": applicant[4],
+        "debt": applicant[5]
+    }
