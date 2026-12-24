@@ -341,3 +341,17 @@ def get_top_income_applicants():
     connection.close()
 
     return applicants
+def get_unique_employment_statuses():
+    connection = connect_database()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+    SELECT DISTINCT employment_status
+    FROM applicants
+    """)
+
+    statuses = cursor.fetchall()
+
+    connection.close()
+
+    return statuses
