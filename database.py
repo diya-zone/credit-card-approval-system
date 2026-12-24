@@ -194,3 +194,19 @@ def get_applicant_prediction_details(applicant_id):
     connection.close()
 
     return results
+def get_applicant_by_id(applicant_id):
+
+    connection = connect_database()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+    SELECT *
+    FROM applicants
+    WHERE applicant_id = ?
+    """, (applicant_id,))
+
+    applicant = cursor.fetchone()
+
+    connection.close()
+
+    return applicant
