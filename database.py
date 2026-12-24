@@ -154,6 +154,7 @@ def insert_prediction(applicant_id, decision, approval_probability, risk_level):
 
     print("Prediction result saved successfully!")
 def get_applicant_predictions(applicant_id):
+
     connection = connect_database()
     cursor = connection.cursor()
 
@@ -161,6 +162,7 @@ def get_applicant_predictions(applicant_id):
     SELECT *
     FROM predictions
     WHERE applicant_id = ?
+    ORDER BY prediction_id DESC
     """, (applicant_id,))
 
     predictions = cursor.fetchall()
