@@ -210,3 +210,24 @@ def get_applicant_by_id(applicant_id):
     connection.close()
 
     return applicant
+def get_prediction_counts():
+
+    connection = connect_database()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+    SELECT
+        applicants.applicant_id,
+        applicants.applicant_name,
+        COUNT(predictions.prediction_id) AS total_predictions
+    FROM applicants
+    LEFT JOIN predictions
+    ON applicants.applicant_id = predictions.applicant_id
+    GROUP BY applicants.applicant_id, applicants.applicant_name
+    """)
+
+    results = cursor.fetchall()
+
+    connection.close()
+
+    return results
