@@ -304,3 +304,21 @@ def get_employment_categories_with_multiple_applicants():
     connection.close()
 
     return statistics
+def get_applicants_by_income():
+    connection = connect_database()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+    SELECT
+        applicant_id,
+        applicant_name,
+        annual_income
+    FROM applicants
+    ORDER BY annual_income DESC
+    """)
+
+    applicants = cursor.fetchall()
+
+    connection.close()
+
+    return applicants
