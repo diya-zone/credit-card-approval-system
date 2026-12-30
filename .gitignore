@@ -6,3 +6,5 @@ __pycache__/
 credit_approval.db
 *.log
 .DS_Store
+# Exclude applicant-level datasets
+data/*.csv
