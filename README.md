@@ -1,8 +1,8 @@
-# Credit Risk Assessment System
+# Credit Card Approval Prediction System
 
 ### An End-to-End Machine Learning Application for Historical Credit Repayment Risk Assessment
 
-A machine learning-based credit risk assessment system that analyses applicant information and historical credit repayment records to estimate repayment risk.
+The Credit Card Approval Prediction System is an end-to-end machine learning project that analyses applicant information and historical credit repayment records to estimate repayment risk.
 
 The project combines data preprocessing, machine learning, model evaluation, explainability, a FastAPI backend, an interactive web interface, and a Power BI analytics dashboard.
 
@@ -10,9 +10,9 @@ The project combines data preprocessing, machine learning, model evaluation, exp
 
 ## 1. Project Overview
 
-Credit risk assessment is an important process in the financial industry. Financial institutions analyse applicant information and previous repayment behaviour to understand potential credit risk.
+Credit card approval and credit risk assessment are important processes in the financial industry. Financial institutions analyse applicant information and previous repayment behaviour to understand potential credit risk.
 
-This project develops an end-to-end machine learning application that:
+This project develops a machine learning-based application that:
 
 - Analyses applicant information.
 - Processes historical credit repayment records.
@@ -22,7 +22,9 @@ This project develops an end-to-end machine learning application that:
 - Presents results through a web application.
 - Provides analytical insights through a Power BI dashboard.
 
-The system is developed for educational and research purposes.
+The project is developed for educational and research purposes.
+
+**Note:** Although the project is titled Credit Card Approval Prediction System, its current Kaggle-based prediction workflow estimates historical repayment risk rather than making actual bank credit approval decisions.
 
 ---
 
@@ -35,7 +37,7 @@ The main objectives are:
 3. Handle missing values and imbalanced classification data.
 4. Develop and compare different machine learning algorithms.
 5. Evaluate models using appropriate classification metrics.
-6. Build an API for making predictions.
+6. Build an API for generating predictions.
 7. Develop a user-friendly web interface.
 8. Visualise credit risk patterns using Power BI.
 9. Explore model interpretability and feature importance.
@@ -165,7 +167,7 @@ Contains historical credit repayment information, including:
 
 The two tables are connected using the applicant ID.
 
-**Licence:** CC0 – Public Domain, as indicated on the Kaggle dataset page.
+**Licence:** CC0 – Public Domain, as indicated on the Kaggle dataset page. The original data provenance is unknown, so the dataset's licensing and redistribution conditions should be independently reviewed before redistribution.
 
 **Source:** https://www.kaggle.com/datasets/rikdifos/credit-card-approval-prediction
 
