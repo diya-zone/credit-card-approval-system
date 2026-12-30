@@ -4,3 +4,5 @@ __pycache__/
 .env
 .ipynb_checkpoints/
 credit_approval.db
+*.log
+.DS_Store

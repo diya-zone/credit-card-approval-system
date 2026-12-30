@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CreditRisk AI | Intelligent Risk Assessment</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <div class="logo">
+            CR<span>AI</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#dashboard">Overview</a>
+            <a href="#prediction">Assessment</a>
+            <a href="#history">About</a>
+        </nav>
+
+        <div class="nav-status">
+            ● AI ENGINE ACTIVE
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    ✦ INTELLIGENT CREDIT RISK ANALYTICS
+                </span>
+
+                <h1>
+                    Understand Risk.
+                    <span>Make Smarter Decisions.</span>
+                </h1>
+
+                <p>
+                    Explore an intelligent credit risk assessment
+                    platform powered by Machine Learning.
+                    Analyze applicant information and discover
+                    potential repayment risk through AI.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#prediction" class="btn btn-primary">
+                        Assess Applicant →
+                    </a>
+
+                    <a href="#dashboard" class="btn btn-outline">
+                        Explore Platform
+                    </a>
+
+                </div>
+
+                <p style="margin-top:25px;font-size:12px;">
+                    ✦ Random Forest Model &nbsp; | &nbsp;
+                    Intelligent Analytics &nbsp; | &nbsp;
+                    Risk Assessment
+                </p>
+
+            </div>
+
+
+            <!-- HERO VISUAL -->
+            <div class="hero-visual">
+
+                <div class="hero-card">
+
+                    <div class="card-top">
+                        CREDIT INTELLIGENCE
+
+                        <span class="live-badge">
+                            ● LIVE MODEL
+                        </span>
+                    </div>
+
+                    <h2>
+                        Risk Analysis
+                    </h2>
+
+                    <p>
+                        Transforming applicant information
+                        into meaningful risk insights.
+                    </p>
+
+                    <div class="card-divider"></div>
+
+                    <div class="card-bottom">
+
+                        <small>MODEL STATUS</small>
+
+                        <strong>READY</strong>
+
+                    </div>
+
+                </div>
+
+                <div class="floating-tag tag-one">
+                    ✦ AI Powered
+                </div>
+
+                <div class="floating-tag tag-two">
+                    ◈ Risk Intelligence
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD -->
+        <section class="dashboard-section" id="dashboard">
+
+            <div class="section-heading">
+
+                <span>PLATFORM OVERVIEW</span>
+
+                <h2>Credit Intelligence Dashboard</h2>
+
+                <p>
+                    An overview of the machine learning assessment system.
+                </p>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">◈</div>
+
+                    <span class="stat-label">
+                        Dataset Records
+                    </span>
+
+                    <h3>32,002</h3>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">✦</div>
+
+                    <span class="stat-label">
+                        Applicant Features
+                    </span>
+
+                    <h3>13</h3>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">◎</div>
+
+                    <span class="stat-label">
+                        Prediction Threshold
+                    </span>
+
+                    <h3>40%</h3>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">✧</div>
+
+                    <span class="stat-label">
+                        ML Algorithm
+                    </span>
+
+                    <h3 style="font-size:25px;">
+                        Random Forest
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- APPLICANT ASSESSMENT -->
+        <section class="prediction-section" id="prediction">
+
+            <div class="section-heading">
+
+                <span>INTELLIGENT ASSESSMENT</span>
+
+                <h2>Applicant Risk Assessment</h2>
+
+                <p>
+                    Enter applicant information to generate
+                    a machine learning-based risk estimate.
+                </p>
+
+            </div>
+
+
+            <div class="prediction-container">
+
+                <div class="form-intro">
+
+                    <h3>Applicant Information</h3>
+
+                    <p>
+                        Complete the following details to assess
+                        the applicant's historical repayment-risk profile.
+                    </p>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <strong>ⓘ Important Information</strong>
+
+                    <p>
+                        Please provide accurate applicant details.
+                        The system uses a trained Random Forest model
+                        to estimate repayment risk.
+                    </p>
+
+                </div>
+
+
+                <!-- FORM -->
+                <form id="predictionForm">
+
+                    <div class="form-divider">
+                        PERSONAL INFORMATION
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="age">Applicant Age</label>
+
+                            <input
+                                type="number"
+                                id="age"
+                                min="18"
+                                max="100"
+                                placeholder="Example: 25"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="annual_income">
+                                Annual Income (₹)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="annual_income"
+                                min="0"
+                                placeholder="Example: 500000"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="children">
+                                Number of Children
+                            </label>
+
+                            <input
+                                type="number"
+                                id="children"
+                                min="0"
+                                max="20"
+                                value="0"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="family_members">
+                                Family Members
+                            </label>
+
+                            <input
+                                type="number"
+                                id="family_members"
+                                min="1"
+                                max="30"
+                                placeholder="Example: 2"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="employment_years">
+                                Years of Employment
+                            </label>
+
+                            <input
+                                type="number"
+                                id="employment_years"
+                                min="0"
+                                max="60"
+                                placeholder="Example: 3"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-divider">
+                        FINANCIAL AND ASSET INFORMATION
+                    </div>
+
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="car">
+                                Do You Own a Car?
+                            </label>
+
+                            <select id="car" required>
+
+                                <option value="">Select option</option>
+                                <option value="Y">Yes</option>
+                                <option value="N">No</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="property">
+                                Do You Own Property?
+                            </label>
+
+                            <select id="property" required>
+
+                                <option value="">Select option</option>
+                                <option value="Y">Yes</option>
+                                <option value="N">No</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="income_type">
+                                Income Type
+                            </label>
+
+                            <select id="income_type" required>
+
+                                <option value="">Select income type</option>
+                                <option value="Working">Working</option>
+                                <option value="Commercial associate">Commercial Associate</option>
+                                <option value="State servant">State Servant</option>
+                                <option value="Pensioner">Pensioner</option>
+                                <option value="Student">Student</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="education">
+                                Education Level
+                            </label>
+
+                            <select id="education" required>
+
+                                <option value="">Select education</option>
+                                <option value="Academic degree">Academic Degree</option>
+                                <option value="Higher education">Higher Education</option>
+                                <option value="Incomplete higher">Incomplete Higher</option>
+                                <option value="Lower secondary">Lower Secondary</option>
+                                <option value="Secondary / secondary special">
+                                    Secondary / Secondary Special
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="family_status">
+                                Family Status
+                            </label>
+
+                            <select id="family_status" required>
+
+                                <option value="">Select family status</option>
+                                <option value="Civil marriage">Civil Marriage</option>
+                                <option value="Married">Married</option>
+                                <option value="Separated">Separated</option>
+                                <option value="Single / not married">Single / Not Married</option>
+                                <option value="Widow">Widow</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="housing">
+                                Housing Type
+                            </label>
+
+                            <select id="housing" required>
+
+                                <option value="">Select housing type</option>
+                                <option value="House / apartment">House / Apartment</option>
+                                <option value="Rented apartment">Rented Apartment</option>
+                                <option value="Municipal apartment">Municipal Apartment</option>
+                                <option value="Office apartment">Office Apartment</option>
+                                <option value="Co-op apartment">Co-op Apartment</option>
+                                <option value="With parents">Living With Parents</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="occupation">
+                                Occupation
+                            </label>
+
+                            <select id="occupation">
+
+                                <option value="">Not specified</option>
+                                <option value="Accountants">Accountants</option>
+                                <option value="Cleaning staff">Cleaning Staff</option>
+                                <option value="Cooking staff">Cooking Staff</option>
+                                <option value="Core staff">Core Staff</option>
+                                <option value="Drivers">Drivers</option>
+                                <option value="HR staff">HR Staff</option>
+                                <option value="High skill tech staff">High Skill Tech Staff</option>
+                                <option value="IT staff">IT Staff</option>
+                                <option value="Laborers">Laborers</option>
+                                <option value="Low-skill Laborers">Low-skill Laborers</option>
+                                <option value="Managers">Managers</option>
+                                <option value="Medicine staff">Medicine Staff</option>
+                                <option value="Private service staff">Private Service Staff</option>
+                                <option value="Realty agents">Realty Agents</option>
+                                <option value="Sales staff">Sales Staff</option>
+                                <option value="Secretaries">Secretaries</option>
+                                <option value="Security staff">Security Staff</option>
+                                <option value="Waiters/barmen staff">Waiters/Barmen Staff</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="submit-btn" id="submitButton">
+
+                        ✦ Generate Risk Assessment →
+
+                    </button>
+
+
+                    <p id="formMessage" style="margin-top:15px;text-align:center;font-size:13px;">
+                    </p>
+
+                    <p style="text-align:center;margin-top:15px;font-size:11px;color:#7C837D;">
+                        Secure assessment interface · Random Forest Machine Learning
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULT SECTION -->
+        <section class="result-section" id="result" hidden>
+
+            <div class="section-heading">
+
+                <span>ASSESSMENT COMPLETED</span>
+
+                <h2>Risk Assessment Result</h2>
+
+                <p>
+                    Machine learning assessment based on submitted information.
+                </p>
+
+            </div>
+
+
+            <div class="result-card">
+
+                <p>RISK CLASSIFICATION</p>
+
+                <h3 id="decisionResult">--</h3>
+
+                <p>Estimated High-Risk Probability</p>
+
+                <div class="probability-value" id="probabilityResult"
+                     style="font-size:42px;font-weight:800;color:#173F35;margin:15px;">
+                    --%
+                </div>
+
+                <div style="max-width:450px;margin:20px auto;background:#DCE5DB;height:12px;border-radius:20px;overflow:hidden;">
+
+                    <div id="probabilityBar"
+                         style="width:0%;height:100%;background:#B48650;transition:width 0.6s;">
+                    </div>
+
+                </div>
+
+                <p>
+                    Model: <strong id="modelResult">Random Forest</strong>
+                </p>
+
+                <p>
+                    Classification threshold:
+                    <strong id="thresholdResult">40%</strong>
+                </p>
+
+                <button
+                    type="button"
+                    class="submit-btn"
+                    onclick="document.getElementById('prediction').scrollIntoView({behavior:'smooth'})">
+                    Assess Another Applicant
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT / HISTORY -->
+        <section class="history-section" id="history">
+
+            <div class="section-heading">
+
+                <span>ABOUT THE PROJECT</span>
+
+                <h2>Inside the Intelligence</h2>
+
+                <p>
+                    Understanding the technology behind this platform.
+                </p>
+
+            </div>
+
+
+            <div class="history-container">
+
+                <h3 style="color:#173F35;margin-bottom:15px;">
+                    Random Forest Risk Assessment
+                </h3>
+
+                <p style="color:#7C837D;line-height:1.9;font-size:14px;">
+
+                    This academic project uses a Random Forest
+                    classification model trained on applicant
+                    information and historical repayment records.
+
+                    It analyzes demographic, financial and
+                    employment-related information to estimate
+                    a repayment-risk category.
+
+                </p>
+
+                <br>
+
+                <div class="info-box">
+
+                    <strong>Academic Project Disclaimer</strong>
+
+                    <p>
+                        This system provides an educational estimate
+                        based on historical repayment patterns in a
+                        sample dataset. It does not predict actual
+                        bank approval, guarantee future repayment
+                        behaviour or make real financial decisions.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="logo" style="color:white;">
+            CR<span>AI</span>
+        </div>
+
+        <p style="margin-top:15px;">
+            Intelligent Credit Risk Assessment Platform
+        </p>
+
+        <p style="margin-top:15px;font-size:11px;">
+            © 2026 CreditRisk AI · Academic Project
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const API_URL = "http://127.0.0.1:8001/risk-assessment";
+
+        const form = document.getElementById("predictionForm");
+
+        form.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const button = document.getElementById("submitButton");
+            const message = document.getElementById("formMessage");
+
+            button.disabled = true;
+            button.textContent = "Analyzing Applicant...";
+
+            message.textContent = "Please wait while the AI model analyzes the information.";
+
+            const applicantData = {
+
+                age: Number(document.getElementById("age").value),
+
+                annual_income: Number(document.getElementById("annual_income").value),
+
+                children: Number(document.getElementById("children").value),
+
+                family_members: Number(document.getElementById("family_members").value),
+
+                employment_years: Number(document.getElementById("employment_years").value),
+
+                car: document.getElementById("car").value,
+
+                property: document.getElementById("property").value,
+
+                income_type: document.getElementById("income_type").value,
+
+                education: document.getElementById("education").value,
+
+                family_status: document.getElementById("family_status").value,
+
+                housing: document.getElementById("housing").value,
+
+                occupation: document.getElementById("occupation").value || null
+
+            };
+
+
+            try {
+
+                const response = await fetch(API_URL, {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(applicantData)
+
+                });
+
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || "Assessment failed.");
+                }
+
+
+                const result = data.result;
+
+                document.getElementById("decisionResult").textContent =
+                    result.risk_category;
+
+                document.getElementById("probabilityResult").textContent =
+                    result.high_risk_probability + "%";
+
+                document.getElementById("probabilityBar").style.width =
+                    result.high_risk_probability + "%";
+
+                document.getElementById("modelResult").textContent =
+                    result.model;
+
+                document.getElementById("thresholdResult").textContent =
+                    (result.threshold * 100) + "%";
+
+
+                const resultSection = document.getElementById("result");
+
+                resultSection.hidden = false;
+
+                resultSection.scrollIntoView({
+                    behavior: "smooth"
+                });
+
+                message.textContent = "Assessment completed successfully.";
+
+                message.style.color = "#285C4D";
+
+
+            } catch(error) {
+
+                message.textContent =
+                    "Error: " + error.message;
+
+                message.style.color = "#B33A3A";
+
+            } finally {
+
+                button.disabled = false;
+
+                button.textContent = "✦ Generate Risk Assessment →";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
