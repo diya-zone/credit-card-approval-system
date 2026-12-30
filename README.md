@@ -2,9 +2,9 @@
 
 ### An End-to-End Machine Learning Application for Historical Credit Repayment Risk Assessment
 
-The Credit Card Approval Prediction System is an end-to-end machine learning project that analyses applicant information and historical credit repayment records to estimate repayment risk.
+The **Credit Card Approval Prediction System** is an end-to-end machine learning project that analyses applicant information and historical credit repayment records to estimate repayment risk.
 
-The project combines data preprocessing, machine learning, model evaluation, explainability, a FastAPI backend, an interactive web interface, and a Power BI analytics dashboard.
+The project integrates data preprocessing, machine learning, model evaluation, model explainability, a FastAPI backend, an interactive web interface, and a Power BI analytics dashboard.
 
 ---
 
@@ -19,12 +19,12 @@ This project develops a machine learning-based application that:
 - Identifies patterns associated with repayment risk.
 - Trains and evaluates multiple machine learning models.
 - Estimates the probability of belonging to a high-risk category.
-- Presents results through a web application.
+- Presents prediction results through a web application.
 - Provides analytical insights through a Power BI dashboard.
 
 The project is developed for educational and research purposes.
 
-**Note:** Although the project is titled Credit Card Approval Prediction System, its current Kaggle-based prediction workflow estimates historical repayment risk rather than making actual bank credit approval decisions.
+**Important Note:** Although the project is titled Credit Card Approval Prediction System, its current Kaggle-based prediction workflow estimates historical repayment risk rather than making actual bank credit approval decisions.
 
 ---
 
@@ -47,6 +47,7 @@ The main objectives are:
 ## 3. Key Features
 
 ### Machine Learning
+
 - Data cleaning and preprocessing.
 - Feature engineering.
 - Handling imbalanced datasets.
@@ -57,6 +58,7 @@ The main objectives are:
 - Model performance comparison.
 
 ### Web Application
+
 - Applicant information input form.
 - Backend integration using FastAPI.
 - Machine learning-based risk prediction.
@@ -65,6 +67,7 @@ The main objectives are:
 - Prediction threshold display.
 
 ### Data Analytics
+
 - Interactive Power BI dashboard.
 - Applicant distribution analysis.
 - High-risk and low-risk comparison.
@@ -75,9 +78,11 @@ The main objectives are:
 - Interactive dashboard filters.
 
 ### Model Explainability
+
 - Feature importance analysis.
 - SHAP-based model interpretation.
 - Model evaluation visualisations.
+- Classification threshold performance analysis.
 
 ---
 
@@ -102,7 +107,7 @@ The main objectives are:
 
 ## 5. Dataset Description
 
-This project uses two publicly available datasets.
+This project uses two publicly available datasets for different machine learning workflows.
 
 ### Dataset 1: UCI Credit Approval Dataset
 
@@ -112,11 +117,13 @@ This project uses two publicly available datasets.
 
 **Year:** 1987
 
-**Files:**
+**Files included in this repository:**
+
 - `crx.data`
 - `crx.names`
 
-**Dataset information:**
+**Dataset Information:**
+
 - 690 records.
 - 16 original attributes (A1–A16).
 - 15 input attributes.
@@ -138,15 +145,17 @@ Quinlan, J. (1987). Credit Approval [Dataset]. UCI Machine Learning Repository. 
 
 **Uploader:** rikdifos
 
-**Files:**
-- `application_record (1).csv`
-- `credit_record (1).csv`
+**Original Files:**
+
+- `application_record.csv`
+- `credit_record.csv`
 
 This dataset contains two related tables.
 
 **Application Record**
 
 Contains applicant information, including:
+
 - Gender
 - Age
 - Annual income
@@ -161,23 +170,36 @@ Contains applicant information, including:
 **Credit Record**
 
 Contains historical credit repayment information, including:
+
 - Applicant ID
 - Month balance
 - Repayment status
 
 The two tables are connected using the applicant ID.
 
-**Licence:** CC0 – Public Domain, as indicated on the Kaggle dataset page. The original data provenance is unknown, so the dataset's licensing and redistribution conditions should be independently reviewed before redistribution.
+**Licence:** CC0 – Public Domain, as indicated on the Kaggle dataset page. The original data provenance is unknown, so licensing and redistribution conditions should be independently reviewed.
 
 **Source:** https://www.kaggle.com/datasets/rikdifos/credit-card-approval-prediction
+
+**Dataset Availability:**
+
+The Kaggle applicant-level CSV files are not included in this GitHub repository.
+
+They were excluded to avoid redistributing applicant-level data without independently verified provenance and redistribution conditions.
+
+Users who wish to reproduce the Kaggle-based modelling workflow must obtain the dataset separately from its original Kaggle source and place the required CSV files inside the local `data/` directory.
+
+These CSV files are excluded from Git tracking through `.gitignore`.
 
 **Important:** The Kaggle uploader states that the original data provenance is unknown. Therefore, the dataset should not be treated as verified information from a particular bank or financial institution.
 
 ### Prepared Dataset
 
-The application and credit record tables were cleaned, combined, and processed to create:
+The application and credit record tables were cleaned, combined, and processed to generate:
 
 `cleaned_credit_dataset.csv`
+
+The prepared dataset contains:
 
 | Description | Value |
 |---|---:|
@@ -186,7 +208,9 @@ The application and credit record tables were cleaned, combined, and processed t
 | Low-risk records | 31,386 |
 | High-risk records | 616 |
 
-The prepared dataset is used for the main credit risk modelling workflow.
+The prepared dataset was used for the main credit risk modelling workflow.
+
+**Note:** The prepared CSV file is generated locally during data preprocessing and is not included in this repository. Users must generate it using the provided preprocessing scripts and the separately obtained Kaggle datasets.
 
 ---
 
@@ -278,14 +302,15 @@ The selected Random Forest model produced the following reported holdout evaluat
 | High-Risk Recall | 0.358 |
 | High-Risk F1-Score | 0.238 |
 
-**Selected model configuration:**
+**Selected Model Configuration:**
+
 - Algorithm: Random Forest
 - Number of estimators: 300
 - Class weighting: `balanced_subsample`
 - Minimum samples per leaf: 3
 - Classification threshold: 0.40
 
-**Important interpretation:**
+**Important Interpretation:**
 
 Although the model achieves 96% accuracy, its high-risk precision and recall are considerably lower.
 
@@ -321,7 +346,7 @@ The project follows this workflow:
       FASTAPI BACKEND
            |
            v
-    INPUT VALIDATION
+     INPUT VALIDATION
            |
            v
     DATA PREPROCESSING
@@ -330,13 +355,13 @@ The project follows this workflow:
     RANDOM FOREST MODEL
            |
            v
-     RISK PREDICTION
+      RISK PREDICTION
            |
            v
-   PREDICTION RESULT
+    PREDICTION RESULT
            |
            v
-      WEB INTERFACE
+       WEB INTERFACE
 ```
 
 The project also uses SQLite for storing applicant and prediction information.
@@ -351,9 +376,6 @@ Power BI is used separately to analyse the prepared dataset and generate interac
 credit-card-approval-system/
 │
 ├── data/
-│   ├── application_record (1).csv
-│   ├── credit_record (1).csv
-│   ├── cleaned_credit_dataset.csv
 │   ├── crx.data
 │   └── crx.names
 │
@@ -399,7 +421,13 @@ credit-card-approval-system/
 └── README.md
 ```
 
-Local environment folders, Python cache files, and the local SQLite database are excluded from this documentation tree.
+**Note:**
+
+The Kaggle applicant-level CSV files and the generated `cleaned_credit_dataset.csv` are excluded from version control.
+
+They must be obtained or generated locally when reproducing the Kaggle-based modelling workflow.
+
+Local environment folders, Python cache files, and the local SQLite database are also excluded from the repository.
 
 ---
 
@@ -478,6 +506,8 @@ http://127.0.0.1:5501/index.html
 
 **Note:** The trained model files and other required project files must be present in their expected locations for the application to run.
 
+The Kaggle dataset is not included in the repository. It is required separately if you want to reproduce the Kaggle-based preprocessing and model training workflow.
+
 ---
 
 ## 11. Power BI Dashboard
@@ -487,15 +517,18 @@ An interactive Power BI dashboard was developed to explore applicant characteris
 ### Dashboard Highlights
 
 **Key Performance Indicators**
+
 - Total Applicants
 - High-Risk Applicants
 - Low-Risk Applicants
 
 **Risk Distribution**
+
 - Low-risk proportion.
 - High-risk proportion.
 
 **Risk Analysis**
+
 - High-risk proportion by income type.
 - High-risk proportion by education.
 - High-risk proportion by occupation.
@@ -503,13 +536,14 @@ An interactive Power BI dashboard was developed to explore applicant characteris
 - High-risk proportion by income group.
 
 **Interactive Filters**
+
 - Gender
 - Education
 - Income Type
 
 The dashboard helps users explore how historical risk categories are distributed across different applicant groups.
 
-Dashboard file:
+**Dashboard File:**
 
 `powerbi/Credit_Risk_Analytics_Dashboard.pbix`
 
@@ -528,7 +562,7 @@ The project includes:
 
 These visualisations help examine model behaviour and understand how input features contribute to predictions.
 
-Files:
+**Visualisation Files:**
 
 ```text
 feature_importance.png
