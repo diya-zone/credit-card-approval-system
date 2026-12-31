@@ -8,3 +8,4 @@ credit_approval.db
 .DS_Store
 # Exclude applicant-level datasets
 data/*.csv
+powerbi/Credit_Risk_Analytics_Dashboard.pbix
