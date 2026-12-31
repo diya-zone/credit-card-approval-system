@@ -125,7 +125,7 @@ This project uses two publicly available datasets for different machine learning
 **Dataset Information:**
 
 - 690 records.
-- 16 original attributes (A1–A16).
+- 16 original attributes (A1â€“A16).
 - 15 input attributes.
 - 1 target attribute representing the original approval outcome.
 
@@ -177,7 +177,7 @@ Contains historical credit repayment information, including:
 
 The two tables are connected using the applicant ID.
 
-**Licence:** CC0 – Public Domain, as indicated on the Kaggle dataset page. The original data provenance is unknown, so licensing and redistribution conditions should be independently reviewed.
+**Licence:** CC0 â€“ Public Domain, as indicated on the Kaggle dataset page. The original data provenance is unknown, so licensing and redistribution conditions should be independently reviewed.
 
 **Source:** https://www.kaggle.com/datasets/rikdifos/credit-card-approval-prediction
 
@@ -239,7 +239,7 @@ Therefore, a target variable was constructed using historical repayment statuses
 
 For this project:
 
-- Statuses 2–5 are treated as indicators of high-risk repayment history.
+- Statuses 2â€“5 are treated as indicators of high-risk repayment history.
 - Other observed statuses are treated as low-risk repayment history.
 
 The prepared dataset contains:
@@ -384,7 +384,8 @@ credit-card-approval-system/
 │   └── style.css
 │
 ├── powerbi/
-│   └── Credit_Risk_Analytics_Dashboard.pbix
+│   ├── dashboard_description.md
+│   └── dashboard_preview.png
 │
 ├── api.py
 ├── applicant_functions.py
@@ -397,52 +398,22 @@ credit-card-approval-system/
 ├── new_prediction.py
 ├── prediction.py
 ├── prepare_dataset.py
-│
 ├── evaluate_thresholds.py
 ├── final_threshold_evaluation.py
 ├── train_balanced_model.py
 ├── train_logistic_model.py
 ├── train_new_model.py
-│
-├── balanced_credit_risk_model.pkl
-├── credit_approval_model.pkl
-├── credit_risk_model.pkl
-├── logistic_credit_risk_model.pkl
-│
 ├── feature_importance.png
 ├── shap_summary.png
 ├── shap_waterfall.png
 ├── threshold_performance.png
-│
 ├── Dockerfile
 ├── .dockerignore
 ├── .gitignore
-├── requirements.txt
-└── README.md
+└── requirements.txt
 ```
 
-**Note:**
 
-The Kaggle applicant-level CSV files and the generated `cleaned_credit_dataset.csv` are excluded from version control.
-
-They must be obtained or generated locally when reproducing the Kaggle-based modelling workflow.
-
-Local environment folders, Python cache files, and the local SQLite database are also excluded from the repository.
-
----
-
-## 10. Installation and Setup
-
-### Prerequisites
-
-- Python 3.10 or later.
-- Git.
-- Visual Studio Code (recommended).
-- A web browser.
-
-### Step 1: Clone the Repository
-
-```bash
 git clone https://github.com/diya-zone/credit-card-approval-system.git
 ```
 
@@ -545,7 +516,7 @@ The dashboard helps users explore how historical risk categories are distributed
 
 **Dashboard File:**
 
-`powerbi/Credit_Risk_Analytics_Dashboard.pbix`
+The Power BI dashboard file is maintained locally and is not included in this repository. A preview image is available at `powerbi/dashboard_preview.png`.
 
 ---
 
@@ -616,7 +587,7 @@ The model has not been validated for real-world financial decision-making and mu
 
 **DIYANA B**
 
-B.Tech – Artificial Intelligence and Data Science
+B.Tech â€“ Artificial Intelligence and Data Science
 
 GitHub: https://github.com/diya-zone
 
