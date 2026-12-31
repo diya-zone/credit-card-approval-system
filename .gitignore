@@ -13,3 +13,6 @@ powerbi/Credit_Risk_Analytics_Dashboard.pbix
 credit_risk_model.pkl
 balanced_credit_risk_model.pkl
 logistic_credit_risk_model.pkl
+
+# Locally generated UCI model
+credit_approval_model.pkl
