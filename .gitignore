@@ -9,3 +9,7 @@ credit_approval.db
 # Exclude applicant-level datasets
 data/*.csv
 powerbi/Credit_Risk_Analytics_Dashboard.pbix
+# Locally stored models trained on Kaggle-derived data
+credit_risk_model.pkl
+balanced_credit_risk_model.pkl
+logistic_credit_risk_model.pkl
