@@ -125,7 +125,7 @@ This project uses two publicly available datasets for different machine learning
 **Dataset Information:**
 
 - 690 records.
-- 16 original attributes (A1â€“A16).
+- 16 original attributes (A1Ã¢â‚¬â€œA16).
 - 15 input attributes.
 - 1 target attribute representing the original approval outcome.
 
@@ -177,7 +177,7 @@ Contains historical credit repayment information, including:
 
 The two tables are connected using the applicant ID.
 
-**Licence:** CC0 â€“ Public Domain, as indicated on the Kaggle dataset page. The original data provenance is unknown, so licensing and redistribution conditions should be independently reviewed.
+**Licence:** CC0 Ã¢â‚¬â€œ Public Domain, as indicated on the Kaggle dataset page. The original data provenance is unknown, so licensing and redistribution conditions should be independently reviewed.
 
 **Source:** https://www.kaggle.com/datasets/rikdifos/credit-card-approval-prediction
 
@@ -239,7 +239,7 @@ Therefore, a target variable was constructed using historical repayment statuses
 
 For this project:
 
-- Statuses 2â€“5 are treated as indicators of high-risk repayment history.
+- Statuses 2Ã¢â‚¬â€œ5 are treated as indicators of high-risk repayment history.
 - Other observed statuses are treated as low-risk repayment history.
 
 The prepared dataset contains:
@@ -374,46 +374,47 @@ Power BI is used separately to analyse the prepared dataset and generate interac
 
 ```text
 credit-card-approval-system/
-│
-├── data/
-│   ├── crx.data
-│   └── crx.names
-│
-├── frontend/
-│   ├── index.html
-│   └── style.css
-│
-├── powerbi/
-│   ├── dashboard_description.md
-│   └── dashboard_preview.png
-│
-├── api.py
-├── applicant_functions.py
-├── data_preprocessing.py
-├── database.py
-├── input_validation.py
-├── main.py
-├── model_config.py
-├── model_training.py
-├── new_prediction.py
-├── prediction.py
-├── prepare_dataset.py
-├── evaluate_thresholds.py
-├── final_threshold_evaluation.py
-├── train_balanced_model.py
-├── train_logistic_model.py
-├── train_new_model.py
-├── feature_importance.png
-├── shap_summary.png
-├── shap_waterfall.png
-├── threshold_performance.png
-├── Dockerfile
-├── .dockerignore
-├── .gitignore
-└── requirements.txt
+|
+|-- data/
+|   |-- crx.data
+|   |-- crx.names
+|
+|-- frontend/
+|   |-- index.html
+|   |-- style.css
+|
+|-- powerbi/
+|   |-- dashboard_description.md
+|   |-- dashboard_preview.png
+|
+|-- api.py
+|-- applicant_functions.py
+|-- data_preprocessing.py
+|-- database.py
+|-- input_validation.py
+|-- main.py
+|-- model_config.py
+|-- model_training.py
+|-- new_prediction.py
+|-- prediction.py
+|-- prepare_dataset.py
+|-- evaluate_thresholds.py
+|-- final_threshold_evaluation.py
+|-- train_balanced_model.py
+|-- train_logistic_model.py
+|-- train_new_model.py
+|-- feature_importance.png
+|-- shap_summary.png
+|-- shap_waterfall.png
+|-- threshold_performance.png
+|-- Dockerfile
+|-- .dockerignore
+|-- .gitignore
+\-- requirements.txt
 ```
 
 
+```bash
 git clone https://github.com/diya-zone/credit-card-approval-system.git
 ```
 
@@ -587,7 +588,7 @@ The model has not been validated for real-world financial decision-making and mu
 
 **DIYANA B**
 
-B.Tech â€“ Artificial Intelligence and Data Science
+B.Tech Ã¢â‚¬â€œ Artificial Intelligence and Data Science
 
 GitHub: https://github.com/diya-zone
 
@@ -601,3 +602,4 @@ GitHub: https://github.com/diya-zone
 - FastAPI
 - Microsoft Power BI
 - SHAP
+
