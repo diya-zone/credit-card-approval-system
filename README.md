@@ -32,15 +32,15 @@ The project is developed for educational and research purposes.
 
 The main objectives are:
 
-1. Understand and preprocess real-world financial datasets.
-2. Combine applicant information with historical credit records.
-3. Handle missing values and imbalanced classification data.
-4. Develop and compare different machine learning algorithms.
-5. Evaluate models using appropriate classification metrics.
-6. Build an API for generating predictions.
-7. Develop a user-friendly web interface.
-8. Visualise credit risk patterns using Power BI.
-9. Explore model interpretability and feature importance.
+- Understand and preprocess real-world financial datasets.
+- Combine applicant information with historical credit records.
+- Handle missing values and imbalanced classification data.
+- Develop and compare different machine learning algorithms.
+- Evaluate models using appropriate classification metrics.
+- Build an API for generating predictions.
+- Develop a user-friendly web interface.
+- Visualise credit risk patterns using Power BI.
+- Explore model interpretability and feature importance.
 
 ---
 
@@ -125,7 +125,7 @@ This project uses two publicly available datasets for different machine learning
 **Dataset Information:**
 
 - 690 records.
-- 16 original attributes (A1Ã¢â‚¬â€œA16).
+- 16 original attributes (A1–A16).
 - 15 input attributes.
 - 1 target attribute representing the original approval outcome.
 
@@ -177,7 +177,7 @@ Contains historical credit repayment information, including:
 
 The two tables are connected using the applicant ID.
 
-**Licence:** CC0 Ã¢â‚¬â€œ Public Domain, as indicated on the Kaggle dataset page. The original data provenance is unknown, so licensing and redistribution conditions should be independently reviewed.
+**Licence:** CC0 – Public Domain, as indicated on the Kaggle dataset page. The original data provenance is unknown, so licensing and redistribution conditions should be independently reviewed.
 
 **Source:** https://www.kaggle.com/datasets/rikdifos/credit-card-approval-prediction
 
@@ -239,7 +239,7 @@ Therefore, a target variable was constructed using historical repayment statuses
 
 For this project:
 
-- Statuses 2Ã¢â‚¬â€œ5 are treated as indicators of high-risk repayment history.
+- Statuses 2–5 are treated as indicators of high-risk repayment history.
 - Other observed statuses are treated as low-risk repayment history.
 
 The prepared dataset contains:
@@ -265,9 +265,9 @@ Class imbalance was considered during model development using techniques such as
 
 The following algorithms were explored:
 
-1. Logistic Regression
-2. Random Forest
-3. Balanced Random Forest
+- Logistic Regression
+- Random Forest
+- Balanced Random Forest
 
 ### Step 7: Model Evaluation
 
@@ -413,6 +413,13 @@ credit-card-approval-system/
 \-- requirements.txt
 ```
 
+---
+
+## 10. Installation and Execution
+
+Follow these steps to set up and run the project locally.
+
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/diya-zone/credit-card-approval-system.git
@@ -444,7 +451,57 @@ For Windows PowerShell:
 pip install -r requirements.txt
 ```
 
-### Step 6: Start the Backend
+### Step 6: Obtain the Kaggle Dataset
+
+Download the Kaggle Credit Card Approval Prediction dataset from:
+
+https://www.kaggle.com/datasets/rikdifos/credit-card-approval-prediction
+
+Place the two downloaded CSV files inside the project's `data/` directory.
+
+The preprocessing script expects the following exact filenames:
+
+```text
+data/
+|-- application_record (1).csv
+|-- credit_record (1).csv
+```
+
+Rename the downloaded files to these filenames if necessary.
+
+### Step 7: Prepare the Dataset
+
+Run the preprocessing script:
+
+```bash
+python prepare_dataset.py
+```
+
+This generates:
+
+```text
+data/cleaned_credit_dataset.csv
+```
+
+### Step 8: Train the Machine Learning Model
+
+Run the model training script:
+
+```bash
+python train_new_model.py
+```
+
+This generates the trained model file:
+
+```text
+credit_risk_model.pkl
+```
+
+The trained model is required by the current Kaggle-based prediction workflow.
+
+### Step 9: Start the Backend
+
+Run the FastAPI backend:
 
 ```bash
 uvicorn api:app --reload --port 8001
@@ -452,19 +509,17 @@ uvicorn api:app --reload --port 8001
 
 The FastAPI backend will be available at:
 
-```text
 http://127.0.0.1:8001
-```
 
-API documentation:
+**API documentation:**
 
-```text
 http://127.0.0.1:8001/docs
-```
 
-### Step 7: Start the Frontend
+### Step 10: Start the Frontend
 
-Open another terminal in the project directory and execute:
+Open another terminal in the project directory and activate the virtual environment if necessary.
+
+Execute:
 
 ```bash
 python -m http.server 5501 --directory frontend
@@ -472,13 +527,9 @@ python -m http.server 5501 --directory frontend
 
 Open the application in your browser:
 
-```text
 http://127.0.0.1:5501/index.html
-```
 
-**Note:** The trained model files and other required project files must be present in their expected locations for the application to run.
-
-The Kaggle dataset is not included in the repository. It is required separately if you want to reproduce the Kaggle-based preprocessing and model training workflow.
+**Note:** The Kaggle dataset and trained model files are not included in this repository. They must be generated locally by following the steps above before starting the backend.
 
 ---
 
@@ -536,12 +587,10 @@ These visualisations help examine model behaviour and understand how input featu
 
 **Visualisation Files:**
 
-```text
-feature_importance.png
-shap_summary.png
-shap_waterfall.png
-threshold_performance.png
-```
+- `feature_importance.png`
+- `shap_summary.png`
+- `shap_waterfall.png`
+- `threshold_performance.png`
 
 ---
 
@@ -549,13 +598,13 @@ threshold_performance.png
 
 ### Current Limitations
 
-1. The Kaggle dataset has unknown original data provenance.
-2. The dataset contains a significant class imbalance.
-3. High-risk prediction precision and recall require improvement.
-4. The target variable is constructed from historical repayment statuses.
-5. Historical repayment behaviour does not guarantee future repayment behaviour.
-6. The model has not been validated using real financial institution data.
-7. The system is not designed for actual banking approval decisions.
+- The Kaggle dataset has unknown original data provenance.
+- The dataset contains a significant class imbalance.
+- High-risk prediction precision and recall require improvement.
+- The target variable is constructed from historical repayment statuses.
+- Historical repayment behaviour does not guarantee future repayment behaviour.
+- The model has not been validated using real financial institution data.
+- The system is not designed for actual banking approval decisions.
 
 ### Future Improvements
 
@@ -588,13 +637,13 @@ The model has not been validated for real-world financial decision-making and mu
 
 **DIYANA B**
 
-B.Tech Ã¢â‚¬â€œ Artificial Intelligence and Data Science
+B.Tech – Artificial Intelligence and Data Science
 
 GitHub: https://github.com/diya-zone
 
 ---
 
-### Acknowledgements
+## Acknowledgements
 
 - UCI Machine Learning Repository
 - Kaggle
@@ -602,4 +651,3 @@ GitHub: https://github.com/diya-zone
 - FastAPI
 - Microsoft Power BI
 - SHAP
-
